@@ -1,9 +1,9 @@
 
 import hashlib
 from fastapi import Depends
-from auth.utils import generate_access_token, generate_refresh_token, refresh_access_token_from_refresh
-from auth.schema import LoginRequest
-from auth.repository import AuthRepository
+from .utils import generate_access_token, generate_refresh_token, refresh_access_token_from_refresh
+from .schema import LoginRequest
+from .repository import AuthRepository
 
 class AuthService:
     def __init__(self, auth_repository: AuthRepository = Depends()):

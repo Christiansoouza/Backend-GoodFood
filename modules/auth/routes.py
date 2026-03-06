@@ -1,6 +1,6 @@
 from fastapi import APIRouter
-from auth.controller import AuthController
-from auth.schema import LoginRequest, LoginResponse, RegisterRequest
+from .controller import AuthController
+from .schema import LoginRequest, LoginResponse, RegisterRequest
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 

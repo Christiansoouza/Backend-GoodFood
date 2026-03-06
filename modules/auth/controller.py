@@ -1,6 +1,6 @@
-from auth.service import AuthService
+from .service import AuthService
 from fastapi import Depends
-from auth.schema import LoginRequest, RegisterRequest, LoginResponse
+from .schema import LoginRequest, RegisterRequest, LoginResponse
 
 class AuthController:
 
