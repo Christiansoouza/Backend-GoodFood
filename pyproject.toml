@@ -1,0 +1,16 @@
+[project]
+name = "goodfood"
+version = "1.0.0"
+description = "Sistema de pedidos de comidas"
+authors = [
+    {name = "Christian",email = "soouzachristian@gmail.com"}
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi (>=0.135.1,<0.136.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
