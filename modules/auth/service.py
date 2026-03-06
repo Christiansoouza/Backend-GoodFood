@@ -25,7 +25,7 @@ class AuthService:
         return hashlib.sha256(password.encode('utf-8')).hexdigest() == hashed_password
     
    
-    async def login(self, request: LoginRequest):
+    async def login(self, request: LoginRequest) -> dict:
         user_data = {
             "sub": 123,
             "user_id": 123,
