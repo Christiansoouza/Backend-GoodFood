@@ -35,8 +35,8 @@ class AuthService:
             "permissions": ["read", "write"],
             "company_id": 42,
         }
-        access_token = generate_access_token(user_data)
-        refresh_token = generate_refresh_token(user_data["sub"])
+        access_token = generate_access_token(user_data, self.secret)
+        refresh_token = generate_refresh_token(user_data["sub"], self.secret)
         return {
             "access_token": access_token,
             "refresh_token": refresh_token
