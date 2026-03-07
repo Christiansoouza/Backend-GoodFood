@@ -2,7 +2,17 @@ from dataclasses import dataclass
 import os
 from dotenv import load_dotenv
 
-load_dotenv()
+def path_env_file() -> str:
+	env_path = os.path.join(
+		os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+		"dotenvfiles",
+		".env"
+	)
+	if not os.path.exists(env_path):
+		raise FileNotFoundError(f"Arquivo .env não encontrado em: {env_path}")
+	return env_path
+
+load_dotenv(dotenv_path=path_env_file())
 
 @dataclass
 class Settings:
@@ -16,6 +26,20 @@ class Settings:
 	DATABASE_PORT: int
 	DATABASE_USER: str
 	DATABASE_PASSWORD: str
+	
+    def __post_init__(self):
+        if not self.SECRET_KEY:
+            raise ValueError("SECRET_KEY is required in environment variables")
+        if not self.AUDIENCE:
+            raise ValueError("AUDIENCE is required in environment variables")
+        if not self.ISSUER:
+            raise ValueError("ISSUER is required in environment variables")
+        if not self.DATABASE_URL:
+            raise ValueError("DATABASE_URL is required in environment variables")
+        if not self.DATABASE_USER:
+            raise ValueError("DATABASE_USER is required in environment variables")
+        if not self.DATABASE_PASSWORD:
+            raise ValueError("DATABASE_PASSWORD is required in environment variables")
 
 def load_config() -> Settings:
 	"""Carrega as variáveis de ambiente e retorna um objeto Settings tipado."""
